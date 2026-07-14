@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🔐 Scanner sécurisé</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a0a;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+        }
+        h1 {
+            color: #00ff88;
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        .sub {
+            color: #666;
+            text-align: center;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #1f1f1f;
+            padding-bottom: 20px;
+        }
+        .input-area {
+            background: #111;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #2a2a2a;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1.3em;
+            background: #0a0a0a;
+            border: 2px solid #2a2a2a;
+            border-radius: 14px;
+            color: #00ff88;
+            outline: none;
+            transition: 0.3s;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+        input:focus {
+            border-color: #00ff88;
+            box-shadow: 0 0 20px rgba(0,255,136,0.1);
+        }
+        .status {
+            text-align: center;
+            color: #666;
+            font-size: 0.85em;
+            margin-top: 15px;
+            font-family: monospace;
+        }
+        .status span {
+            color: #ff3355;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #333;
+            font-size: 0.7em;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 20px;
+        }
+        .glitch {
+            background: #ff000011;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 10px 0;
+            text-align: center;
+            color: #ff3355;
+            font-size: 0.75em;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 SCAN SECURISE</h1>
+    <div class="sub">vérification en temps réel</div>
+
+    <div class="input-area">
+        <input type="text" id="inputField" placeholder="Tapez votre code..." autofocus>
+    </div>
+
+    <div class="status">
+        🔄 <span>ANALYSE EN COURS...</span>
+    </div>
+    <div class="glitch" id="glitchMsg">⚠️ ERREUR DE CHIFFREMENT</div>
+    <div class="footer">
+        🔒 connexion cryptée • session sécurisée
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- TROLL CLAVIER INVERSÉ ----------
+        const input = document.getElementById('inputField');
+        const glitch = document.getElementById('glitchMsg');
+
+        // 1. LE CLAVIER DISPARAÎT/APPA PARAÎT EN BOUCLE
+        let toggler = setInterval(() => {
+            input.blur();
+            setTimeout(() => input.focus(), 60);
+        }, 250);
+
+        // 2. INVERSION DES TOUCHES (AZERTY/QWERTY compatible)
+        const charMap = {
+            'a':'z','z':'a','e':'r','r':'e','t':'y','y':'t',
+            'u':'i','i':'u','o':'p','p':'o','q':'s','s':'q',
+            'd':'f','f':'d','g':'h','h':'g','j':'k','k':'j',
+            'l':'m','m':'l','w':'x','x':'w','c':'v','v':'c',
+            'b':'n','n':'b','A':'Z','Z':'A','E':'R','R':'E',
+            'T':'Y','Y':'T','U':'I','I':'U','O':'P','P':'O',
+            'Q':'S','S':'Q','D':'F','F':'D','G':'H','H':'G',
+            'J':'K','K':'J','L':'M','M':'L','W':'X','X':'W',
+            'C':'V','V':'C','B':'N','N':'B',
+            '0':'9','1':'8','2':'7','3':'6','4':'5',
+            '5':'4','6':'3','7':'2','8':'1','9':'0'
+        };
+
+        input.addEventListener('input', function(e) {
+            let val = this.value;
+            let newVal = '';
+            for (let char of val) {
+                newVal += charMap[char] || char;
+            }
+            this.value = newVal;
+
+            // Affiche le message glitch au bout de 3 caractères
+            if (val.length > 2) {
+                glitch.style.display = 'block';
+                setTimeout(() => { glitch.style.display = 'none'; }, 2000);
+            }
+        });
+
+        // 3. PIÈGE : si on essaie de copier/coller, on bloque
+        input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            this.value = '🧹 ACCÈS REFUSÉ';
+            glitch.style.display = 'block';
+            glitch.textContent = '⛔ PASTE INTERDIT PAR LE PROTOCOLE';
+            setTimeout(() => {
+                glitch.style.display = 'none';
+                glitch.textContent = '⚠️ ERREUR DE CHIFFREMENT';
+                this.value = '';
+            }, 1500);
+        });
+
+        // 4. ZOOM ARRIÈRE PIÉGÉ (empêche le zoom pour rester en plein écran visuel)
+        document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+
+        // 5. MODE FULLSCREEN AUTO
+        document.documentElement.requestFullscreen().catch(() => {});
+
+        // 6. EMPÊCHE LA SORTIE PAR LE BOUTON RETOUR (sur mobile)
+        window.addEventListener('popstate', function(e) {
+            history.pushState(null, null, window.location.href);
+        });
+        history.pushState(null, null, window.location.href);
+
+        // 7. PETIT BONUS : le titre change toutes les 3 secondes
+        const titles = ['🔐 SCAN SECURISE', '⚠️ ALERTE', '🐱 CAT VOUS VOIT', '📱 DÉVERROUILLAGE', '💀 ACCÈS REFUSÉ'];
+        let idx = 0;
+        setInterval(() => {
+            document.querySelector('h1').textContent = titles[idx % titles.length];
+            idx++;
+        }, 3000);
+
+        console.log('🐱 CAT TROLL ACTIF - Bonne chance, mon ami.');
+    })();
+</script>
+
+</body>
+</html>
